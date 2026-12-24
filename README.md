@@ -106,6 +106,7 @@ Android generates a device token before pairing. It sends `Authorization: Bearer
 | --- | --- |
 | `POST pair` | Send `{"code":"<pairing-code>","name":"<device-name>"}` to authorize the device. |
 | `GET mobile/workspace` · `GET mobile/sites` | Read the desktop workspace and available sites |
+| `GET mobile/articles` | Read the current list of published posts and saved drafts for the selected desktop |
 | `POST mobile/publish-tasks` | Submit a confirmed post with an operation ID |
 | `GET mobile/publish-tasks` · `GET mobile/publish-tasks/{taskId}` | List tasks or recover one receipt |
 

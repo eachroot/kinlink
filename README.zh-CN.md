@@ -96,6 +96,7 @@ curl -fsS -o /dev/null -w '%{http_code}\n' https://relay.example.com/healthz
 | --- | --- |
 | `POST pair` | 发送 `{"code":"<pairing-code>","name":"<device-name>"}` 申请设备授权 |
 | `GET mobile/workspace` · `GET mobile/sites` | 读取工作区和可选站点 |
+| `GET mobile/articles` | 获取目标桌面当前的已发布文章与已保存草稿列表 |
 | `POST mobile/publish-tasks` | 携带操作 ID 提交已确认的稿件 |
 | `GET mobile/publish-tasks` · `GET mobile/publish-tasks/{taskId}` | 列出任务或找回单个任务的回执 |
 
