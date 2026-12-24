@@ -121,3 +121,24 @@ func TestRejectCoalescedDesktopIDs(t *testing.T) {
 		}
 	}
 }
+
+func TestMobileArticlesRoute(t *testing.T) {
+	broker := NewRelay()
+	defer broker.Close()
+	path := desktopPath + strings.Repeat("a", 64) + "/mobile/articles"
+	for _, tc := range []struct {
+		method, suffix string
+		want           int
+	}{
+		{http.MethodGet, "", http.StatusUnauthorized},
+		{http.MethodPost, "", http.StatusNotFound},
+		{http.MethodGet, "/extra", http.StatusNotFound},
+		{http.MethodGet, "?limit=1", http.StatusNotFound},
+	} {
+		rec := httptest.NewRecorder()
+		broker.ServeHTTP(rec, httptest.NewRequest(tc.method, path+tc.suffix, nil))
+		if rec.Code != tc.want || rec.Header().Get("Cache-Control") != "no-store" {
+			t.Fatalf("%s %s: got %d, want %d with no-store", tc.method, tc.suffix, rec.Code, tc.want)
+		}
+	}
+}
